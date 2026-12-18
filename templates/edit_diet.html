@@ -1,0 +1,168 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="page-title">Edit Diet</h1>
+        <p class="muted mb-0">
+            Update existing diet master information
+        </p>
+    </div>
+
+    <a href="{{ url_for('diet_master') }}" class="action-link">
+        Back to Diet Master
+    </a>
+</div>
+
+
+<!-- EDIT DIET FORM -->
+<div class="section-card">
+
+    <div class="section-title">Diet Information</div>
+
+    <div class="section-subtitle">
+        Modify the selected diet record
+    </div>
+
+    <form method="POST">
+
+        <div class="row g-3">
+
+            <!-- DIET NAME -->
+            <div class="col-md-6">
+                <label class="form-label">Diet Name</label>
+
+                <input
+                    type="text"
+                    name="diet_name"
+                    class="form-control"
+                    value="{{ diet['diet_name'] }}"
+                    required
+                >
+            </div>
+
+
+            <!-- DIET CATEGORY -->
+            <div class="col-md-6">
+                <label class="form-label">Diet Category</label>
+
+                <select
+                    name="diet_category"
+                    class="form-select"
+                    required
+                >
+
+                    <option value="Diabetes Management"
+                        {% if diet['diet_category'] == 'Diabetes Management' %}selected{% endif %}>
+                        Diabetes Management
+                    </option>
+
+                    <option value="Blood Pressure Management"
+                        {% if diet['diet_category'] == 'Blood Pressure Management' %}selected{% endif %}>
+                        Blood Pressure Management
+                    </option>
+
+                    <option value="Cholesterol Management"
+                        {% if diet['diet_category'] == 'Cholesterol Management' %}selected{% endif %}>
+                        Cholesterol Management
+                    </option>
+
+                    <option value="Renal Diet"
+                        {% if diet['diet_category'] == 'Renal Diet' %}selected{% endif %}>
+                        Renal Diet
+                    </option>
+
+                    <option value="General Nutrition"
+                        {% if diet['diet_category'] == 'General Nutrition' %}selected{% endif %}>
+                        General Nutrition
+                    </option>
+
+                    <option value="Other"
+                        {% if diet['diet_category'] == 'Other' %}selected{% endif %}>
+                        Other
+                    </option>
+
+                </select>
+            </div>
+
+
+            <!-- DESCRIPTION -->
+            <div class="col-12">
+                <label class="form-label">Diet Description</label>
+
+                <textarea
+                    name="description"
+                    class="form-control"
+                    rows="3"
+                >{{ diet['description'] or '' }}</textarea>
+            </div>
+
+
+            <!-- RECOMMENDED FOODS -->
+            <div class="col-md-6">
+                <label class="form-label">Recommended Food Items</label>
+
+                <textarea
+                    name="recommended_foods"
+                    class="form-control"
+                    rows="3"
+                >{{ diet['recommended_foods'] or '' }}</textarea>
+            </div>
+
+
+            <!-- FOODS TO AVOID -->
+            <div class="col-md-6">
+                <label class="form-label">Foods to Avoid</label>
+
+                <textarea
+                    name="foods_to_avoid"
+                    class="form-control"
+                    rows="3"
+                >{{ diet['foods_to_avoid'] or '' }}</textarea>
+            </div>
+
+
+            <!-- STATUS -->
+            <div class="col-md-6">
+                <label class="form-label">Status</label>
+
+                <select name="status" class="form-select">
+
+                    <option value="Active"
+                        {% if diet['status'] == 'Active' %}selected{% endif %}>
+                        Active
+                    </option>
+
+                    <option value="Inactive"
+                        {% if diet['status'] == 'Inactive' %}selected{% endif %}>
+                        Inactive
+                    </option>
+
+                </select>
+            </div>
+
+        </div>
+
+
+        <!-- BUTTONS -->
+        <div class="mt-4 d-flex gap-2">
+
+            <button type="submit" class="btn-primary-custom">
+                Update Diet
+            </button>
+
+            <a href="{{ url_for('diet_master') }}"
+               class="btn btn-light">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

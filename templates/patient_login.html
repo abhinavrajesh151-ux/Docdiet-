@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Login | DocDiet</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #102F56;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .brand {
+            text-align: center;
+            color: #FFFFFF;
+            margin-bottom: 25px;
+        }
+
+        .brand h1 {
+            font-size: 35px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .login-card {
+            background: #FFFFFF;
+            padding: 38px 35px;
+            border-radius: 14px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-heading h2 {
+            color: #102F56;
+            font-size: 25px;
+            margin-bottom: 9px;
+        }
+
+        .login-heading p {
+            color: #102F56;
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-label {
+            display: block;
+            color: #102F56;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 47px;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            color: #102F56;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: #102F56;
+            box-shadow: 0 0 0 3px rgba(16, 47, 86, 0.12);
+        }
+
+        .form-control::placeholder {
+            color: #9ca3af;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 48px;
+            margin-top: 8px;
+            background: #102F56;
+            color: #FFFFFF;
+            border: 2px solid #102F56;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .login-button:hover {
+            background: #FFFFFF;
+            color: #102F56;
+        }
+
+        .alert {
+            padding: 12px 14px;
+            border: 1px solid #102F56;
+            border-radius: 7px;
+            color: #102F56;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #102F56;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #102F56;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #FFFFFF;
+            font-size: 12px;
+            margin-top: 22px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 30px 22px;
+            }
+
+            .brand h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- DOC DIET BRAND -->
+
+        <div class="brand">
+            <h1>DocDiet</h1>
+            <p>Doctor-Prescribed Diet Management System</p>
+        </div>
+
+
+        <!-- LOGIN CARD -->
+
+        <div class="login-card">
+
+            <div class="login-heading">
+                <h2>Patient Login</h2>
+                <p>Sign in to access your patient account</p>
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+            <div class="alert">
+                {{ error }}
+            </div>
+            {% endif %}
+
+
+            <!-- LOGIN FORM -->
+
+            <form method="POST" action="{{ url_for('patient_login') }}">
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="Enter your registered email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label class="form-label">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Enter your password"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" class="login-button">
+                    Login to DocDiet
+                </button>
+
+            </form>
+
+
+            <!-- REGISTRATION LINK -->
+
+            <div class="register-link">
+                Don't have an account?
+
+                <a href="{{ url_for('patient_register') }}">
+                    Register here
+                </a>
+            </div>
+
+        </div>
+
+
+        <div class="footer-text">
+            Your health journey starts with DocDiet.
+        </div>
+
+    </div>
+
+</body>
+</html>

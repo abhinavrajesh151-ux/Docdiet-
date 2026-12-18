@@ -1,0 +1,551 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+    .patient-details-page {
+        padding: 10px;
+        color: #102F56;
+    }
+
+    .page-header {
+        margin-bottom: 25px;
+    }
+
+    .page-header h2 {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .page-description {
+        color: #666;
+        margin-bottom: 0;
+    }
+
+    .details-card {
+        background: #FFFFFF;
+        border: 1px solid #dce2e9;
+        border-radius: 10px;
+        padding: 22px;
+        margin-bottom: 22px;
+    }
+
+    .details-card h3 {
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #102F56;
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .detail-item {
+        background: #f5f7fa;
+        border-radius: 7px;
+        padding: 13px;
+        min-width: 0;
+    }
+
+    .detail-label {
+        font-size: 12px;
+        color: #666;
+        margin-bottom: 7px;
+        display: block;
+    }
+
+    .detail-value {
+        font-size: 15px;
+        font-weight: 600;
+        color: #102F56;
+        overflow-wrap: anywhere;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #102F56;
+        color: #FFFFFF;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .empty-health {
+        padding: 20px;
+        background: #f5f7fa;
+        border-radius: 7px;
+        color: #666;
+    }
+
+    .back-button {
+        display: inline-block;
+        padding: 10px 16px;
+        background: #102F56;
+        color: #FFFFFF;
+        border-radius: 6px;
+        text-decoration: none;
+        margin-bottom: 20px;
+    }
+
+    .back-button:hover {
+        background: #1b4778;
+        color: #FFFFFF;
+    }
+
+    .diet-select {
+        width: 100%;
+        padding: 11px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+        color: #102F56;
+        margin-top: 8px;
+    }
+
+    .assign-button {
+        padding: 10px 18px;
+        background: #102F56;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 12px;
+    }
+
+    .assign-button:hover {
+        background: #1b4778;
+    }
+
+    .diet-subheading {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #102F56;
+    }
+
+    @media (max-width: 650px) {
+        .details-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+</style>
+
+
+<div class="patient-details-page">
+
+    <!-- BACK BUTTON -->
+
+    <a href="{{ url_for('patients') }}" class="back-button">
+        ← Back to Patient Management
+    </a>
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+        <h2>Patient Details</h2>
+
+        <p class="page-description">
+            View patient personal information and submitted health records.
+        </p>
+
+    </div>
+
+
+    <!-- PERSONAL INFORMATION -->
+
+    <div class="details-card">
+
+        <h3>Personal Information</h3>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Patient ID
+                </div>
+
+                <div class="detail-value">
+                    P{{ "%03d"|format(patient['patient_id']) }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Full Name
+                </div>
+
+                <div class="detail-value">
+                    {{ patient['full_name'] }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Email Address
+                </div>
+
+                <div class="detail-value">
+                    {{ patient['email'] }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Phone Number
+                </div>
+
+                <div class="detail-value">
+                    {{ patient['phone'] or 'Not provided' }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Account Status
+                </div>
+
+                <div class="detail-value">
+
+                    <span class="status-badge">
+                        {{ patient['approval_status'] }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HEALTH INFORMATION -->
+
+    <div class="details-card">
+
+        <h3>Patient Health Information</h3>
+
+        {% if health %}
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Blood Sugar
+                </div>
+
+                <div class="detail-value">
+                    {{ health['blood_sugar'] or 'Not provided' }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Blood Pressure
+                </div>
+
+                <div class="detail-value">
+                    {{ health['blood_pressure'] or 'Not provided' }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Cholesterol
+                </div>
+
+                <div class="detail-value">
+                    {{ health['cholesterol'] or 'Not provided' }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Height
+                </div>
+
+                <div class="detail-value">
+                    {{ health['height'] if health['height'] is not none else 'Not provided' }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Weight
+                </div>
+
+                <div class="detail-value">
+                    {{ health['weight'] if health['weight'] is not none else 'Not provided' }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Allergies
+                </div>
+
+                <div class="detail-value">
+                    {{ health['allergies'] or 'Not provided' }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Medical Conditions
+                </div>
+
+                <div class="detail-value">
+                    {{ health['medical_conditions'] or 'Not provided' }}
+                </div>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-health">
+
+            This patient has not submitted their health information yet.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- DIET ASSIGNMENT SECTION -->
+
+    <div class="details-card">
+
+        <h3>Diet Assignment</h3>
+
+        <h5 class="diet-subheading">
+            Assign a Diet Plan
+        </h5>
+
+
+        {% if diets %}
+
+        <form method="POST"
+              action="{{ url_for('assign_diet', patient_id=patient['patient_id']) }}">
+
+            <div>
+
+                <label for="diet_id" class="detail-label">
+                    Select Diet Plan
+                </label>
+
+                <select
+                    name="diet_id"
+                    id="diet_id"
+                    class="diet-select"
+                    required
+                >
+
+                    <option value="">
+                        -- Select a Diet --
+                    </option>
+
+                    {% for diet in diets %}
+
+                    <option
+                        value="{{ diet['diet_id'] }}"
+
+                        {% if assigned_diet and assigned_diet['diet_id'] == diet['diet_id'] %}
+                            selected
+                        {% endif %}
+                    >
+
+                        {{ diet['diet_name'] }} -
+                        {{ diet['diet_category'] }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <button type="submit" class="assign-button">
+
+                Assign Diet
+
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="empty-health">
+
+            No active diet plans available.
+
+            Please add an active diet in Diet Master.
+
+            <br><br>
+
+            <a href="{{ url_for('diet_master') }}"
+               class="back-button">
+
+                Go to Diet Master
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+        <hr style="margin: 25px 0;">
+
+
+        <!-- CURRENTLY ASSIGNED DIET -->
+
+        <h3>Currently Assigned Diet</h3>
+
+
+        {% if assigned_diet %}
+
+        <div class="details-grid">
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Diet Name
+                </div>
+
+                <div class="detail-value">
+                    {{ assigned_diet['diet_name'] }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Diet Category
+                </div>
+
+                <div class="detail-value">
+                    {{ assigned_diet['diet_category'] }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Description
+                </div>
+
+                <div class="detail-value">
+                    {{ assigned_diet['description'] or 'Not provided' }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Recommended Foods
+                </div>
+
+                <div class="detail-value">
+                    {{ assigned_diet['recommended_foods'] or 'Not provided' }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Foods to Avoid
+                </div>
+
+                <div class="detail-value">
+                    {{ assigned_diet['foods_to_avoid'] or 'Not provided' }}
+                </div>
+
+            </div>
+
+
+            <div class="detail-item">
+
+                <div class="detail-label">
+                    Assigned Date
+                </div>
+
+                <div class="detail-value">
+                    {{ assigned_diet['assigned_at'] }}
+                </div>
+
+            </div>
+
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-health">
+
+            No diet has been assigned to this patient yet.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+</div>
+
+{% endblock %}

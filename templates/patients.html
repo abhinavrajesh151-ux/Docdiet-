@@ -1,0 +1,300 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+    .patient-management {
+        padding: 10px;
+        color: #102F56;
+    }
+
+    .patient-management h2 {
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .page-description {
+        margin-bottom: 25px;
+        color: #555;
+    }
+
+    .patient-count {
+        margin-bottom: 18px;
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+    .patient-table-container {
+        width: 100%;
+        overflow-x: auto;
+        background: #FFFFFF;
+        border: 1px solid #102F56;
+        border-radius: 10px;
+        padding: 15px;
+    }
+
+    .patient-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 850px;
+    }
+
+    .patient-table th,
+    .patient-table td {
+        padding: 14px 12px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+        font-size: 14px;
+    }
+
+    .patient-table th {
+        background: #102F56;
+        color: #FFFFFF;
+        white-space: nowrap;
+    }
+
+    .patient-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .patient-table tbody tr:hover {
+        background: #f5f7fa;
+    }
+
+    .status {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 5px;
+        background: #102F56;
+        color: #FFFFFF;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .action-container {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
+    .action-form {
+        display: flex;
+        gap: 7px;
+    }
+
+    .action-button {
+        display: inline-block;
+        padding: 8px 12px;
+        border: 1px solid #102F56;
+        background: #102F56;
+        color: #FFFFFF;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 12px;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .action-button:hover {
+        opacity: 0.85;
+        color: #FFFFFF;
+    }
+
+    .view-button {
+        background: #FFFFFF;
+        color: #102F56;
+    }
+
+    .view-button:hover {
+        background: #102F56;
+        color: #FFFFFF;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 30px;
+        color: #102F56;
+    }
+
+</style>
+
+
+<div class="patient-management">
+
+    <!-- PAGE HEADER -->
+
+    <h2>Patient Management</h2>
+
+    <p class="page-description">
+        View registered patients, review their details
+        and manage account approval status.
+    </p>
+
+
+    <!-- TOTAL PATIENT COUNT -->
+
+    <div class="patient-count">
+
+        Total Registered Patients: {{ patients|length }}
+
+    </div>
+
+
+    <!-- PATIENT TABLE -->
+
+    <div class="patient-table-container">
+
+        <table class="patient-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Patient ID</th>
+
+                    <th>Full Name</th>
+
+                    <th>Email</th>
+
+                    <th>Phone</th>
+
+                    <th>Account Status</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for patient in patients %}
+
+                <tr>
+
+                    <!-- PATIENT ID -->
+
+                    <td>
+                        P{{ "%03d"|format(patient['patient_id']) }}
+                    </td>
+
+
+                    <!-- PATIENT NAME -->
+
+                    <td>
+                        {{ patient['full_name'] }}
+                    </td>
+
+
+                    <!-- EMAIL -->
+
+                    <td>
+                        {{ patient['email'] }}
+                    </td>
+
+
+                    <!-- PHONE -->
+
+                    <td>
+                        {{ patient['phone'] or 'Not provided' }}
+                    </td>
+
+
+                    <!-- APPROVAL STATUS -->
+
+                    <td>
+
+                        <span class="status">
+                            {{ patient['approval_status'] }}
+                        </span>
+
+                    </td>
+
+
+                    <!-- ACTIONS -->
+
+                    <td>
+
+                        <div class="action-container">
+
+                            <!-- VIEW DETAILS BUTTON -->
+
+                            <a
+                                href="{{ url_for('patient_details', patient_id=patient['patient_id']) }}"
+                                class="action-button view-button">
+
+                                View Details
+
+                            </a>
+
+
+                            <!-- APPROVE AND REJECT BUTTONS -->
+
+                            {% if patient['approval_status'] == 'Pending' %}
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('update_patient_status', patient_id=patient['patient_id']) }}"
+                                class="action-form">
+
+                                <button
+                                    type="submit"
+                                    name="status"
+                                    value="Approved"
+                                    class="action-button">
+
+                                    Approve
+
+                                </button>
+
+
+                                <button
+                                    type="submit"
+                                    name="status"
+                                    value="Rejected"
+                                    class="action-button">
+
+                                    Reject
+
+                                </button>
+
+                            </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+
+                {% else %}
+
+                <!-- NO PATIENT RECORDS -->
+
+                <tr>
+
+                    <td colspan="6" class="empty-message">
+
+                        No registered patients found.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

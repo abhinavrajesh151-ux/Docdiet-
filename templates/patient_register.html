@@ -1,0 +1,401 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Registration | DocDiet</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #102F56;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        /* MAIN CONTAINER */
+
+        .registration-container {
+            width: 100%;
+            max-width: 750px;
+        }
+
+        /* BRAND */
+
+        .brand {
+            text-align: center;
+            color: #FFFFFF;
+            margin-bottom: 25px;
+        }
+
+        .brand h1 {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .brand p {
+            font-size: 14px;
+            margin-top: 8px;
+            opacity: 0.85;
+        }
+
+        /* REGISTRATION CARD */
+
+        .registration-card {
+            background: #FFFFFF;
+            padding: 38px 42px;
+            border-radius: 14px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-heading h2 {
+            color: #102F56;
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        .form-heading p {
+            color: #102F56;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* FORM LABELS */
+
+        .form-label {
+            display: block;
+            color: #102F56;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        /* INPUT FIELDS */
+
+        .form-control {
+            width: 100%;
+            height: 46px;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 14px;
+            color: #102F56;
+            background: #FFFFFF;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: #102F56;
+            box-shadow: 0 0 0 3px rgba(16, 47, 86, 0.12);
+        }
+
+        .form-control::placeholder {
+            color: #9ca3af;
+        }
+
+        /* FORM GRID */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .form-group {
+            width: 100%;
+        }
+
+        /* REGISTER BUTTON */
+
+        .register-button {
+            width: 100%;
+            height: 48px;
+            margin-top: 28px;
+            background: #102F56;
+            color: #FFFFFF;
+            border: 2px solid #102F56;
+            border-radius: 7px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .register-button:hover {
+            background: #FFFFFF;
+            color: #102F56;
+        }
+
+        /* ALERT MESSAGES */
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-danger {
+            background: #FFFFFF;
+            color: #102F56;
+            border: 1px solid #102F56;
+        }
+
+        .alert-success {
+            background: #FFFFFF;
+            color: #102F56;
+            border: 1px solid #102F56;
+        }
+
+        /* FOOTER */
+
+        .form-footer {
+            text-align: center;
+            margin-top: 23px;
+            color: #102F56;
+            font-size: 13px;
+        }
+
+        .form-footer p {
+            line-height: 1.6;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 20px 12px;
+            }
+
+            .registration-card {
+                padding: 28px 20px;
+            }
+
+            .brand h1 {
+                font-size: 29px;
+            }
+
+            .form-heading h2 {
+                font-size: 22px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="registration-container">
+
+        <!-- BRAND HEADER -->
+
+        <div class="brand">
+
+            <h1>DocDiet</h1>
+
+            <p>Doctor-Prescribed Diet Management System</p>
+
+        </div>
+
+
+        <!-- REGISTRATION CARD -->
+
+        <div class="registration-card">
+
+            <!-- FORM HEADING -->
+
+            <div class="form-heading">
+
+                <h2>Patient Registration</h2>
+
+                <p>Create your DocDiet patient account</p>
+
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+            <div class="alert alert-danger">
+                {{ error }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- SUCCESS MESSAGE -->
+
+            {% if success %}
+
+            <div class="alert alert-success">
+                {{ success }}
+            </div>
+
+            {% endif %}
+
+
+            <!-- REGISTRATION FORM -->
+
+            <form method="POST"
+                  action="{{ url_for('patient_register') }}">
+
+                <div class="form-grid">
+
+                    <!-- FULL NAME -->
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="full_name"
+                            class="form-control"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            placeholder="Enter your email address"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PHONE -->
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            name="phone"
+                            class="form-control"
+                            placeholder="Enter your phone number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Create a password"
+                            minlength="8"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CONFIRM PASSWORD -->
+
+                    <div class="form-group">
+
+                        <label class="form-label">
+                            Confirm Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="confirm_password"
+                            class="form-control"
+                            placeholder="Confirm your password"
+                            minlength="8"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- REGISTER BUTTON -->
+
+                <button type="submit" class="register-button">
+
+                    Create Patient Account
+
+                </button>
+
+            </form>
+
+
+            <!-- FOOTER -->
+
+            <div class="form-footer">
+
+                <p>
+                    Your registration will be reviewed by the doctor
+                    before account access is granted.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

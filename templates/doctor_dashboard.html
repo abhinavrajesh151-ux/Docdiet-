@@ -1,0 +1,308 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.doctor-dashboard {
+    padding: 10px 0;
+}
+
+.dashboard-heading h1 {
+    color: #203b61;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.dashboard-heading p {
+    color: #8491a5;
+}
+
+.dashboard-card {
+    background: white;
+    border: 1px solid #e4ebf4;
+    border-radius: 12px;
+    padding: 23px;
+    box-shadow: 0 4px 15px rgba(35,76,130,0.05);
+    height: 100%;
+}
+
+.dashboard-card h5 {
+    color: #526782;
+    font-size: 14px;
+}
+
+.dashboard-number {
+    color: #2364b5;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+.dashboard-section {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e4ebf4;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+.dashboard-section h4 {
+    color: #203b61;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.dashboard-action {
+    display: inline-block;
+    background: #2364b5;
+    color: white;
+    padding: 11px 17px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dashboard-action:hover {
+    background: #174d91;
+    color: white;
+}
+
+.logout-link {
+    color: #c03939;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.approval-button {
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.approve-button {
+    background: #198754;
+    color: white;
+}
+
+.disapprove-button {
+    background: #dc3545;
+    color: white;
+}
+
+.approval-button:hover {
+    opacity: 0.85;
+}
+
+</style>
+
+
+<div class="doctor-dashboard">
+
+    <!-- HEADER -->
+
+    <div class="dashboard-heading d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1>Doctor Dashboard</h1>
+            <p>Welcome to your DocDiet administration portal.</p>
+        </div>
+
+        <a href="{{ url_for('doctor_logout') }}" class="logout-link">
+            Logout →
+        </a>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h5>Total Patients</h5>
+                <div class="dashboard-number">{{ total_patients }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h5>Pending Approvals</h5>
+                <div class="dashboard-number">{{ pending_patients }}</div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <h5>Total Diet Plans</h5>
+                <div class="dashboard-number">{{ total_diets }}</div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- PATIENT APPROVAL SECTION -->
+
+    <div class="dashboard-section">
+
+        <h4>Patient Registration Approvals</h4>
+
+        <p class="text-secondary">
+            Review patient registrations and manage account access.
+        </p>
+
+        <div class="table-responsive">
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>Patient Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for patient in patients %}
+
+                    <tr>
+
+                        <td>{{ patient.patient_id }}</td>
+
+                        <td>{{ patient.full_name }}</td>
+
+                        <td>{{ patient.email }}</td>
+
+                        <td>{{ patient.phone }}</td>
+
+                        <!-- PATIENT STATUS -->
+
+                        <td>
+
+                            {% if patient.approval_status == 'Pending' %}
+
+                                <span class="badge bg-warning text-dark">
+                                    Pending
+                                </span>
+
+                            {% elif patient.approval_status == 'Approved' %}
+
+                                <span class="badge bg-success">
+                                    Approved
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+                                    Disapproved
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <!-- APPROVE / DISAPPROVE BUTTONS -->
+
+                        <td>
+
+                            <form method="POST"
+                                  action="{{ url_for('update_patient_status', patient_id=patient.patient_id) }}"
+                                  class="d-flex gap-2">
+
+                                <button
+                                    type="submit"
+                                    name="status"
+                                    value="Approved"
+                                    class="approval-button approve-button"
+                                    onclick="return confirm('Are you sure you want to approve this patient?')">
+
+                                    Approve
+
+                                </button>
+
+                                <button
+                                    type="submit"
+                                    name="status"
+                                    value="Rejected"
+                                    class="approval-button disapprove-button"
+                                    onclick="return confirm('Are you sure you want to disapprove this patient?')">
+
+                                    Disapprove
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="6"
+                            class="text-center text-secondary">
+
+                            No patient registrations found.
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- PATIENT MANAGEMENT -->
+
+    <div class="dashboard-section">
+
+        <h4>Patient Management</h4>
+
+        <p class="text-secondary">
+            Review registered patients and manage their account approvals.
+        </p>
+
+        <a href="{{ url_for('patients') }}" class="dashboard-action">
+            Manage Patients →
+        </a>
+
+    </div>
+
+
+    <!-- DIET MASTER DATA -->
+
+    <div class="dashboard-section">
+
+        <h4>Diet Master Data</h4>
+
+        <p class="text-secondary">
+            Create, update and manage doctor-prescribed diet plans.
+        </p>
+
+        <a href="{{ url_for('diet_master') }}" class="dashboard-action">
+            Manage Diet Master →
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Dashboard | DocDiet</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #FFFFFF;
+            color: #102F56;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: #102F56;
+            color: #FFFFFF;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand h1 {
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .brand p {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .logout-button {
+            color: #102F56;
+            background: #FFFFFF;
+            padding: 10px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        /* WELCOME SECTION */
+
+        .welcome-section {
+            background: #102F56;
+            color: #FFFFFF;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-section h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* DASHBOARD CARDS */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .dashboard-card {
+            background: #FFFFFF;
+            border: 1px solid #102F56;
+            border-radius: 10px;
+            padding: 25px;
+            min-width: 0;
+        }
+
+        .dashboard-card h3 {
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-card p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* BUTTON */
+
+        .card-button {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 11px 18px;
+            background: #102F56;
+            color: #FFFFFF;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .card-button:hover {
+            opacity: 0.9;
+        }
+
+        .patient-detail {
+            margin-bottom: 10px;
+        }
+
+        .patient-detail strong {
+            display: inline-block;
+            min-width: 120px;
+        }
+
+        /* STATUS */
+
+        .status {
+            display: inline-block;
+            background: #102F56;
+            color: #FFFFFF;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* DIET DETAILS */
+
+        .diet-detail {
+            margin-bottom: 15px;
+        }
+
+        .diet-detail strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .diet-detail p {
+            overflow-wrap: anywhere;
+        }
+
+        .diet-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #102F56;
+        }
+
+        .diet-category {
+            display: inline-block;
+            background: #102F56;
+            color: #FFFFFF;
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .no-diet {
+            background: #f5f7fa;
+            padding: 18px;
+            border-radius: 7px;
+            color: #666666;
+        }
+
+        .assigned-date {
+            color: #666666;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
+
+            .header {
+                padding: 18px 5%;
+            }
+
+            .brand h1 {
+                font-size: 23px;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-section {
+                padding: 22px;
+            }
+
+            .welcome-section h2 {
+                font-size: 21px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <h1>DocDiet</h1>
+
+            <p>Patient Portal</p>
+
+        </div>
+
+        <a href="{{ url_for('patient_logout') }}"
+           class="logout-button">
+
+            Logout
+
+        </a>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome-section">
+
+            <h2>
+                Welcome, {{ patient.full_name }}!
+            </h2>
+
+            <p>
+                Welcome to your DocDiet patient dashboard.
+                Manage your health information and view your
+                doctor-prescribed diet plans here.
+            </p>
+
+        </section>
+
+
+        <!-- DASHBOARD CARDS -->
+
+        <div class="dashboard-grid">
+
+
+            <!-- PATIENT INFORMATION -->
+
+            <section class="dashboard-card">
+
+                <h3>My Personal Information</h3>
+
+                <div class="patient-detail">
+                    <strong>Patient ID:</strong>
+                    {{ patient.patient_id }}
+                </div>
+
+                <div class="patient-detail">
+                    <strong>Full Name:</strong>
+                    {{ patient.full_name }}
+                </div>
+
+                <div class="patient-detail">
+                    <strong>Email:</strong>
+                    {{ patient.email }}
+                </div>
+
+                <div class="patient-detail">
+                    <strong>Phone:</strong>
+                    {{ patient.phone or 'Not provided' }}
+                </div>
+
+            </section>
+
+
+            <!-- ACCOUNT STATUS -->
+
+            <section class="dashboard-card">
+
+                <h3>Account Status</h3>
+
+                <p>
+                    Your account approval status:
+                </p>
+
+                <br>
+
+                <span class="status">
+                    {{ patient.approval_status }}
+                </span>
+
+                <p style="margin-top: 15px;">
+                    Your account has been reviewed by the
+                    DocDiet doctor.
+                </p>
+
+            </section>
+
+
+            <!-- HEALTH INFORMATION -->
+
+            <section class="dashboard-card">
+
+                <h3>My Health Information</h3>
+
+                <p>
+                    Enter and update your health information,
+                    including blood sugar, blood pressure,
+                    cholesterol, height, weight and medical history.
+                </p>
+
+                <a href="{{ url_for('patient_health') }}"
+                   class="card-button">
+
+                    Update Health Information
+
+                </a>
+
+            </section>
+
+
+            <!-- PRESCRIBED DIET -->
+
+            <section class="dashboard-card">
+
+                <h3>My Prescribed Diet</h3>
+
+                {% if assigned_diet %}
+
+                    <div class="diet-name">
+                        {{ assigned_diet['diet_name'] }}
+                    </div>
+
+                    <span class="diet-category">
+                        {{ assigned_diet['diet_category'] }}
+                    </span>
+
+                    <div class="diet-detail">
+
+                        <strong>Description</strong>
+
+                        <p>
+                            {{ assigned_diet['description'] or 'Not provided' }}
+                        </p>
+
+                    </div>
+
+                    <div class="diet-detail">
+
+                        <strong>Recommended Foods</strong>
+
+                        <p>
+                            {{ assigned_diet['recommended_foods'] or 'Not provided' }}
+                        </p>
+
+                    </div>
+
+                    <div class="diet-detail">
+
+                        <strong>Foods to Avoid</strong>
+
+                        <p>
+                            {{ assigned_diet['foods_to_avoid'] or 'Not provided' }}
+                        </p>
+
+                    </div>
+
+                    <p class="assigned-date">
+                        Assigned on: {{ assigned_diet['assigned_at'] }}
+                    </p>
+
+                {% else %}
+
+                    <div class="no-diet">
+
+                        <p>
+                            Your doctor has not assigned a diet plan yet.
+                        </p>
+
+                        <p style="margin-top: 8px;">
+                            Once your doctor assigns a diet,
+                            it will appear here.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

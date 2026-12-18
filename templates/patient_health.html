@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Health Information | DocDiet</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #FFFFFF;
+            color: #102F56;
+        }
+
+        .header {
+            background: #102F56;
+            color: #FFFFFF;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h2 {
+            font-size: 25px;
+        }
+
+        .header a {
+            color: #FFFFFF;
+            text-decoration: none;
+            border: 1px solid #FFFFFF;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            margin-bottom: 25px;
+        }
+
+        .page-title h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .page-title p {
+            color: #102F56;
+            opacity: 0.75;
+        }
+
+        .form-card {
+            background: #FFFFFF;
+            border: 1px solid #102F56;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 19px;
+            margin: 25px 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #102F56;
+        }
+
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 18px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #102F56;
+            border-radius: 6px;
+            font-size: 15px;
+            color: #102F56;
+            background: #FFFFFF;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid #102F56;
+        }
+
+        .message {
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #102F56;
+            border-radius: 6px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #102F56;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .note {
+            margin-top: 18px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .header {
+                padding: 18px 5%;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>DocDiet</h2>
+
+        <a href="{{ url_for('patient_logout') }}">
+            Logout
+        </a>
+    </div>
+
+    <div class="container">
+
+        <!-- PAGE TITLE -->
+        <div class="page-title">
+            <h1>Patient Health Information</h1>
+
+            <p>
+                Welcome, {{ patient['full_name'] }}.
+                Please provide your current health details.
+            </p>
+        </div>
+
+        <div class="form-card">
+
+            <!-- ERROR MESSAGE -->
+            {% if error %}
+                <div class="message">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <!-- SUCCESS MESSAGE -->
+            {% if success %}
+                <div class="message">
+                    {{ success }}
+                </div>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('patient_health') }}">
+
+                <!-- HEALTH DETAILS -->
+                <h3 class="section-title">
+                    Medical Measurements
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="blood_sugar">
+                            Blood Sugar
+                        </label>
+
+                        <input
+                            type="text"
+                            id="blood_sugar"
+                            name="blood_sugar"
+                            placeholder="Example: 110 mg/dL"
+                            value="{{ health['blood_sugar'] if health else '' }}"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="blood_pressure">
+                            Blood Pressure
+                        </label>
+
+                        <input
+                            type="text"
+                            id="blood_pressure"
+                            name="blood_pressure"
+                            placeholder="Example: 120/80 mmHg"
+                            value="{{ health['blood_pressure'] if health else '' }}"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cholesterol">
+                            Cholesterol
+                        </label>
+
+                        <input
+                            type="text"
+                            id="cholesterol"
+                            name="cholesterol"
+                            placeholder="Enter cholesterol details"
+                            value="{{ health['cholesterol'] if health else '' }}"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="height">
+                            Height (cm)
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.1"
+                            min="0.1"
+                            id="height"
+                            name="height"
+                            placeholder="Example: 170"
+                            value="{{ health['height'] if health and health['height'] is not none else '' }}"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">
+                            Weight (kg)
+                        </label>
+
+                        <input
+                            type="number"
+                            step="0.1"
+                            min="0.1"
+                            id="weight"
+                            name="weight"
+                            placeholder="Example: 65"
+                            value="{{ health['weight'] if health and health['weight'] is not none else '' }}"
+                        >
+                    </div>
+
+                </div>
+
+                <!-- MEDICAL HISTORY -->
+                <h3 class="section-title">
+                    Medical History
+                </h3>
+
+                <div class="form-group">
+                    <label for="allergies">
+                        Food or Other Allergies
+                    </label>
+
+                    <textarea
+                        id="allergies"
+                        name="allergies"
+                        placeholder="Mention any known allergies"
+                    >{{ health['allergies'] if health else '' }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="medical_conditions">
+                        Existing Medical Conditions
+                    </label>
+
+                    <textarea
+                        id="medical_conditions"
+                        name="medical_conditions"
+                        placeholder="Example: Diabetes, hypertension, etc."
+                    >{{ health['medical_conditions'] if health else '' }}</textarea>
+                </div>
+
+                <!-- SUBMIT -->
+                <button type="submit" class="submit-btn">
+                    Save Health Information
+                </button>
+
+                <p class="note">
+                    Please provide accurate information.
+                    Your submitted details will be available
+                    for doctor review.
+                </p>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>
